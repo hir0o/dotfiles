@@ -80,7 +80,7 @@ source "$XDG_CONFIG_HOME/zsh/completion-for-pnpm.zsh"
 path=("$HOME/.local/bin" $path)
 
 # FZF key-bindings (プラグインの後に読み込む必要がある) - lazy load for faster startup
-zsh-defer source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
+[[ -r "${HOMEBREW_PREFIX:-}/opt/fzf/shell/key-bindings.zsh" ]] && zsh-defer source "$HOMEBREW_PREFIX/opt/fzf/shell/key-bindings.zsh"
 
 (( $+commands[atuin] )) && zsh-defer -c 'eval "$(atuin init zsh --disable-up-arrow)"'
 
@@ -106,7 +106,7 @@ bindkey -M emacs '^P' history-substring-search-up
 bindkey -M emacs '^N' history-substring-search-down
 
 # Safe-chain Zsh initialization script
-zsh-defer source ~/.safe-chain/scripts/init-posix.sh
+[[ -r ~/.safe-chain/scripts/init-posix.sh ]] && zsh-defer source ~/.safe-chain/scripts/init-posix.sh
 
 # Vite+ completion (https://viteplus.dev)
-zsh-defer source "$HOME/.config/vite-plus/env"
+[[ -r "$HOME/.config/vite-plus/env" ]] && zsh-defer source "$HOME/.config/vite-plus/env"

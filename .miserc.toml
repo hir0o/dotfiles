@@ -1,0 +1,2 @@
+# mise.<os>.toml を OS に応じて読み込む
+auto_env = true

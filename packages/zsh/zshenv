@@ -15,13 +15,21 @@ export XDG_CACHE_HOME="$HOME/.cache"
 
 ### Homebrew ###
 # `brew shellenv` の出力を展開したもの
-export HOMEBREW_PREFIX="/opt/homebrew"
-export HOMEBREW_CELLAR="$HOMEBREW_PREFIX/Cellar"
-export HOMEBREW_REPOSITORY="$HOMEBREW_PREFIX"
-fpath[1,0]="$HOMEBREW_PREFIX/share/zsh/site-functions"
-export FPATH
-path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
-export INFOPATH="$HOMEBREW_PREFIX/share/info:${INFOPATH:-}"
+# macOS (Apple Silicon) は /opt/homebrew、Linux / WSL は /home/linuxbrew/.linuxbrew
+if [[ -d /opt/homebrew ]]; then
+  export HOMEBREW_PREFIX="/opt/homebrew"
+  export HOMEBREW_REPOSITORY="$HOMEBREW_PREFIX"
+elif [[ -d /home/linuxbrew/.linuxbrew ]]; then
+  export HOMEBREW_PREFIX="/home/linuxbrew/.linuxbrew"
+  export HOMEBREW_REPOSITORY="$HOMEBREW_PREFIX/Homebrew"
+fi
+if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
+  export HOMEBREW_CELLAR="$HOMEBREW_PREFIX/Cellar"
+  fpath[1,0]="$HOMEBREW_PREFIX/share/zsh/site-functions"
+  export FPATH
+  path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
+  export INFOPATH="$HOMEBREW_PREFIX/share/info:${INFOPATH:-}"
+fi
 
 ### zsh ###
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"

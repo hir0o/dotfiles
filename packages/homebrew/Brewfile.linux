@@ -1,6 +1,8 @@
 # Linux / WSL 用の最小構成。macOS は Brewfile と mise.toml の bootstrap.packages を使う。
 # 使い方: brew bundle install --file packages/homebrew/Brewfile.linux
 
+tap "oven-sh/bun"
+
 # Git
 brew "gh"
 brew "ghq"
@@ -23,3 +25,5 @@ brew "neovim"
 brew "yazi"
 brew "mise"
 brew "herdr"
+brew "stow"           # claude-workspace のリンク用
+brew "oven-sh/bun/bun" # claude-workspace の statusline 用

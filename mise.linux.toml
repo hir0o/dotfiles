@@ -1,0 +1,4 @@
+# Linux / WSL でだけ読み込まれる設定
+[tasks.bootstrap]
+description = "Linux / WSL 用の最小構成を Homebrew でインストールする"
+run = "brew bundle install --file packages/homebrew/Brewfile.linux"

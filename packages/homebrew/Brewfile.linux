@@ -1,0 +1,25 @@
+# Linux / WSL 用の最小構成。macOS は Brewfile と mise.toml の bootstrap.packages を使う。
+# 使い方: brew bundle install --file packages/homebrew/Brewfile.linux
+
+# Git
+brew "gh"
+brew "ghq"
+brew "git-delta"
+brew "lazygit"
+
+# シェル
+brew "sheldon"
+brew "fzf"
+brew "zoxide"
+brew "atuin"
+brew "eza"
+brew "bat"
+brew "fd"
+brew "ripgrep"
+brew "jq"
+
+# エディタ・その他
+brew "neovim"
+brew "yazi"
+brew "mise"
+brew "herdr"
